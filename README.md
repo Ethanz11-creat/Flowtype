@@ -1,5 +1,8 @@
 # Flowtype
 
+> [!IMPORTANT]
+> **Active development has moved to [`flowtype-local`](https://github.com/Ethanz11-creat/Flowtype/tree/flowtype-local)** — local Qwen3-ASR (MLX) + modular pipeline + ASR model center. This `main` branch keeps the legacy v1.1 architecture (parallel cloud ASR routing) for reference only; new features and fixes land on `flowtype-local`.
+
 **English** | [简体中文](README.zh.md)
 
 > Voice-to-prompt input for AI coding

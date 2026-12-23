@@ -1,5 +1,8 @@
 # Flowtype
 
+> [!IMPORTANT]
+> **活跃开发分支已切换为 [`flowtype-local`](https://github.com/Ethanz11-creat/Flowtype/tree/flowtype-local)**（本地 Qwen3-ASR 识别 + 模块化流水线 + ASR 模型中心）。本 `main` 分支仅保留 v1.1 旧架构（云端 ASR 并行路由）作为历史参照，新功能与修复都在 `flowtype-local` 上。
+
 [English](README.md) | **简体中文**
 
 > 语音转 AI 编程提示词
