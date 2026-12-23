@@ -1,20 +1,38 @@
+<div align="center">
+
+<img src="docs/assets/logo.png" width="112" alt="Flowtype logo" />
+
 # Flowtype
+
+**Voice → prompts for AI coding**
 
 **English** | [简体中文](README.zh.md)
 
-> Voice-to-prompt input for AI coding
+[![macOS](https://img.shields.io/badge/macOS-15%2B%20%C2%B7%20Apple%20Silicon-000000?logo=apple&logoColor=white)](#requirements)
+[![Swift](https://img.shields.io/badge/Swift-6.2-F05138?logo=swift&logoColor=white)](#requirements)
+[![ASR](https://img.shields.io/badge/ASR-Qwen3--ASR%20MLX%20%2F%20WhisperKit-6C5CE7)](#model-choice)
+[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Flowtype is a macOS voice input app built for AI coding workflows.
+</div>
 
-It helps developers turn spoken, messy, and highly verbal thoughts into clearer prompts for coding agents like Codex, Claude Code, and similar tools.
+![Flowtype overview](docs/assets/overview.png)
 
-## About this branch (`flowtype-local`)
+Flowtype is a macOS menu-bar voice input app built for AI coding workflows: **double-press `Command`, speak your mind → local Qwen3-ASR transcription → optional one-key LLM polish into a structured prompt → injected straight at your cursor**, ready for Codex, Claude Code, Cursor, and similar coding agents.
 
-This branch contains the **Qwen3-ASR + Modular Pipeline** architecture. Key differences from `main`:
+It bridges the gap between the idea in your head and a prompt the AI can act on: voice is faster than typing, but raw transcription is too conversational. Flowtype nails dictation first, then polishes it in one keypress — no keyboard, no broken flow.
 
-- **ASR Engine**: Uses [`speech-swift`](https://github.com/soniqo/speech-swift) (Qwen3-ASR via MLX, ~300MB 4-bit) directly in Swift — no Python server
-- **Pipeline Architecture**: Modular stage-based pipeline (Recording → ASR → PostProcess → Polish → Injection) with `SessionContext` state propagation
-- **No Python dependency**: No `uv`, no Whisper Python server, no `setup_whisper.sh`
+- 🎙️ **On-device ASR** — Qwen3-ASR (~300 MB, 4-bit) runs on Apple Silicon via MLX; audio never touches disk and recognition works offline
+- ⚡ **One key, two modes** — single press while recording: raw transcript; double press: LLM-polished structured prompt
+- 🧩 **ASR model center** — bundled model recommendations, Hugging Face downloads, importing local models, local servers or cloud ASR providers, with primary / fallback switching
+- 📊 **More than a dictation tool** — stats & achievements, yearly heatmap, searchable/exportable history, personal dictionary and polishing style packs
+
+## Current architecture (`flowtype-local` branch)
+
+`flowtype-local` is the default, actively developed branch using the **Qwen3-ASR + Modular Pipeline** architecture. `main` is kept only as the legacy v1.1 architecture (parallel cloud ASR routing) for reference.
+
+- **ASR engine**: [`speech-swift`](https://github.com/soniqo/speech-swift) (Qwen3-ASR via MLX, ~300MB 4-bit) and WhisperKit (Core ML) directly in Swift — no Python server
+- **Pipeline architecture**: modular stage-based pipeline (Recording → ASR → PostProcess → Polish → Injection) with `SessionContext` state propagation
+- **No Python dependency**: no `uv`, no Whisper Python server, no `setup_whisper.sh`
 - **macOS 15+ required** (Swift 6.2)
 
 > **What's missing from GitHub**: `mlx.metallib` (119MB Metal shader library) exceeds GitHub's file size limit. See [Continuing development on another machine](#continuing-development-on-another-machine) below.
@@ -54,6 +72,7 @@ This branch contains the **Qwen3-ASR + Modular Pipeline** architecture. Key diff
 ## Features
 
 - **Voice → polished prompt** — local Qwen3-ASR transcription + optional one-key LLM refinement, injected into the focused field
+- **ASR model center** — curated model recommendations, Hugging Face variant/revision downloads with verification, importing local model directories, local servers (MLX Audio / WhisperKit / whisper.cpp) and cloud ASR providers; primary / fallback selection with "test and use"
 - **Stats dashboard** — an Overview page with total characters / speed / dictation time, estimated time saved, a personalization ring, achievements (active days, current & longest streak, Duolingo-style milestones), a GitHub-style year heatmap, a 24-hour distribution chart, and a fun-fact footer
 - **History** — every session is stored in a local SQLite database (via GRDB); browse, search, and export to JSON/CSV
 - **Privacy first** — audio is never written to disk; a `storeTranscriptText` toggle keeps metadata only when off; "clear history" wipes transcripts but keeps stats, "reset stats" wipes everything
@@ -284,7 +303,7 @@ All settings are managed through the **Settings GUI** (click the status bar icon
 
 | Section | Settings |
 |----------|---------|
-| **Local ASR** | Model load status, language (Auto / 中文 / English), download source |
+| **Local ASR** | Model center (primary / fallback, get or import models, local / cloud ASR services), model load status, language (Auto / 中文 / English) |
 | **LLM** | Provider(s), Base URL, API Key, Model ID, Test connection |
 | **Recording** | Max duration, audio feedback, microphone device |
 | **Privacy** | `storeTranscriptText` — store transcript text, or metadata only |

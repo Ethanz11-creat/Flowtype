@@ -1,18 +1,36 @@
+<div align="center">
+
+<img src="docs/assets/logo.png" width="112" alt="Flowtype logo" />
+
 # Flowtype
+
+**语音 → AI 编程提示词**
 
 [English](README.md) | **简体中文**
 
-> 语音转 AI 编程提示词
+[![macOS](https://img.shields.io/badge/macOS-15%2B%20%C2%B7%20Apple%20Silicon-000000?logo=apple&logoColor=white)](#环境要求)
+[![Swift](https://img.shields.io/badge/Swift-6.2-F05138?logo=swift&logoColor=white)](#环境要求)
+[![ASR](https://img.shields.io/badge/ASR-Qwen3--ASR%20MLX%20%2F%20WhisperKit-6C5CE7)](#模型选型)
+[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Flowtype 是一款为 AI 编程工作流打造的 macOS 语音输入应用。
+</div>
 
-它帮助开发者将口头表达的、混乱的、高度口语化的想法，转化为更清晰、结构化的提示词，直接发送给 Codex、Claude Code 等 AI 编程助手。
+![Flowtype 概览](docs/assets/overview.png)
 
-## 关于本分支 (`flowtype-local`)
+Flowtype 是一款为 AI 编程工作流打造的 macOS 菜单栏语音输入应用：**双击 `Command` 开口说想法 → 本地 Qwen3-ASR 高精度转写 → 可选 LLM 一键润色为结构化提示词 → 直接注入当前光标**，发给 Codex、Claude Code、Cursor 等 AI 编程助手。
 
-本分支采用 **Qwen3-ASR + 模块化 Pipeline** 架构。与 `main` 分支的主要区别：
+它要解决的是「从脑中的想法到 AI 可用的高质量提示词」这段链路：语音比打字快，但原始转写太口语化；Flowtype 先做好听写，再一键润色，让开发者不离开键盘、不打断心流。
 
-- **语音识别引擎**：直接使用 [`speech-swift`](https://github.com/soniqo/speech-swift)（基于 MLX 的 Qwen3-ASR，约 300MB 4-bit 量化）—— 无需 Python 服务
+- 🎙️ **本地识别** —— Qwen3-ASR（约 300MB，4-bit）通过 MLX 在 Apple Silicon 上运行，音频不落盘、识别不联网
+- ⚡ **一键双模式** —— 录音中单击：输出原始转写；双击：输出 LLM 润色后的结构化提示词
+- 🧩 **ASR 模型中心** —— 内置推荐模型、从 Hugging Face 下载、导入本地模型、连接本机服务或云端 ASR 服务，主选 / 备选随时切换
+- 📊 **不止是输入法** —— 口述统计与成就、年度热力图、历史记录搜索 / 导出、个人词典与润色风格包
+
+## 当前架构（`flowtype-local` 分支）
+
+`flowtype-local` 是当前的默认分支与活跃开发线，采用 **Qwen3-ASR + 模块化 Pipeline** 架构；`main` 仅保留为 v1.1 旧架构（云端 ASR 并行路由）的历史参照。
+
+- **语音识别引擎**：直接使用 [`speech-swift`](https://github.com/soniqo/speech-swift)（基于 MLX 的 Qwen3-ASR，约 300MB 4-bit 量化）与 WhisperKit（Core ML）—— 无需 Python 服务
 - **流水线架构**：基于阶段的模块化流水线（录音 → ASR → 后处理 → 润色 → 注入），通过 `SessionContext` 传递状态
 - **无 Python 依赖**：不需要 `uv`、不需要 Whisper Python 服务、不需要 `setup_whisper.sh`
 - **需要 macOS 15+**（Swift 6.2）
@@ -52,6 +70,7 @@ Flowtype 是一款为 AI 编程工作流打造的 macOS 语音输入应用。
 ## 功能
 
 - **语音 → 结构化提示词** —— 本地 Qwen3-ASR 转写 + 可选的一键 LLM 润色，直接注入到当前光标处
+- **ASR 模型中心** —— 推荐模型一键获取、从 Hugging Face 选择变体 / 版本下载并校验、导入本地模型目录、连接本机服务（MLX Audio / WhisperKit / whisper.cpp）或云端 ASR 服务；支持主选 / 备选切换与「试识别并设为主选」
 - **统计概览页** —— 口述字数 / 速度 / 总口述时间、节省时间、个性化进度环、成就（活跃天数、当前/最长连续、多邻国式里程碑）、GitHub 式年度活动热力图、24 小时分布图、趣味文案
 - **历史记录** —— 每次口述都存入本地 SQLite 数据库（基于 GRDB）；可浏览、搜索、导出为 JSON/CSV
 - **隐私优先** —— 音频永不落盘；`storeTranscriptText` 开关可只存元数据；「清空历史」抹掉正文但保留统计，「重置统计」清空一切
@@ -209,11 +228,11 @@ open build/Flowtype.app
 
 | 分类 | 设置项 |
 |------|--------|
-| **本地语音识别** | 模型加载状态、语言选择（自动 / 中文 / English） |
+| **本地语音识别** | 模型中心（主选 / 备选、获取与导入模型、本机 / 云端 ASR 服务）、模型加载状态、语言选择（自动 / 中文 / English） |
 | **文本润色模型** | 服务商、Base URL、API Key、模型 ID、测试连接 |
 | **录音** | 最长时长、音频反馈、麦克风设备 |
 | **隐私** | `storeTranscriptText` —— 保存转写正文，或仅保存元数据 |
-| **触发键** | Fn / Control / Option / Command |
+| **触发键** | Fn / Control / Option / Command / F13 / F14 / F15 / Caps Lock / Right Command |
 | **概览** | 使用统计、连续打卡与里程碑、热力图、24 小时分布 |
 | **历史记录** | 会话历史，支持 JSON/CSV 导出；清空正文 / 重置统计 |
 | **词典** | 个人词汇表 & 自动检测纠正 |
