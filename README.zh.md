@@ -26,6 +26,14 @@ Flowtype 是一款为 AI 编程工作流打造的 macOS 菜单栏语音输入应
 - 🧩 **ASR 模型中心** —— 内置推荐模型、从 Hugging Face 下载、导入本地模型、连接本机服务或云端 ASR 服务，主选 / 备选随时切换
 - 📊 **不止是输入法** —— 口述统计与成就、年度热力图、历史记录搜索 / 导出、个人词典与润色风格包
 
+## 演示
+
+![Flowtype 演示](docs/assets/demo.gif)
+
+> 12.5 秒演示动画（由应用真实胶囊窗渲染与合成画面制作，非真实录屏）。
+
+更多界面：[历史记录](docs/assets/history.png) · [词典](docs/assets/dictionary.png) · [风格包](docs/assets/style.png) · [设置](docs/assets/settings.png)
+
 ## 当前架构（`flowtype-local` 分支）
 
 `flowtype-local` 是当前的默认分支与活跃开发线，采用 **Qwen3-ASR + 模块化 Pipeline** 架构；`main` 仅保留为 v1.1 旧架构（云端 ASR 并行路由）的历史参照。

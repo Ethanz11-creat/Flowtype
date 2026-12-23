@@ -26,6 +26,14 @@ It bridges the gap between the idea in your head and a prompt the AI can act on:
 - 🧩 **ASR model center** — bundled model recommendations, Hugging Face downloads, importing local models, local servers or cloud ASR providers, with primary / fallback switching
 - 📊 **More than a dictation tool** — stats & achievements, yearly heatmap, searchable/exportable history, personal dictionary and polishing style packs
 
+## Demo
+
+![Flowtype demo](docs/assets/demo.gif)
+
+> A 12.5-second demo animation (composited from the app's real capsule-view renders; not a screen recording).
+
+More screens: [History](docs/assets/history.png) · [Dictionary](docs/assets/dictionary.png) · [Style packs](docs/assets/style.png) · [Settings](docs/assets/settings.png)
+
 ## Current architecture (`flowtype-local` branch)
 
 `flowtype-local` is the default, actively developed branch using the **Qwen3-ASR + Modular Pipeline** architecture. `main` is kept only as the legacy v1.1 architecture (parallel cloud ASR routing) for reference.
