@@ -48,9 +48,11 @@ Flowtype 是一款为 AI 编程工作流打造的 macOS 菜单栏语音输入应
 
 | 操作 | 结果 |
 |------|------|
-| 双击 `Command` | 开始录音（底部出现悬浮胶囊窗口） |
-| 单击 `Command`（录音中） | 结束录音，输出原始语音文本 |
-| 双击 `Command`（录音中） | 结束录音，输出 LLM 润色后的结构化提示词 |
+| 双击触发键（空闲时） | 开始录音（屏幕底部出现悬浮胶囊窗口） |
+| 单击触发键（录音中） | 结束录音；「停止后自动整理」开启时输出 LLM 润色后的结构化提示词，关闭时输出原始转写 |
+| 交互模式设为 Toggle | 单击触发键开始 / 停止录音 |
+
+> 默认触发键为 `Command`。`tapToStart` 模式：双击开始、单击停止；`toggle` 模式：单击开始 / 停止。是否在停止后调用 LLM 润色由 **设置 → 文本润色模型 →「停止后自动整理」** 控制（默认开启）。
 
 ## 使用场景
 
@@ -180,6 +182,18 @@ Flowtype 通过 [`speech-swift`](https://github.com/soniqo/speech-swift) 包使�
 - Swift 6.2+
 - Apple Silicon（M1 或更新机型）—— 本地 MLX 推理所需
 - [SiliconFlow API Key](https://cloud.siliconflow.cn/account/ak) —— 仅用于 LLM 文本润色（语音识别已完全本地运行）
+
+## 下载预构建包（非公证预览版）
+
+[![Release](https://img.shields.io/badge/release-v1.0.0--preview-orange)](https://github.com/Ethanz11-creat/Flowtype/releases/tag/v1.0.0-preview)
+
+- **[FlowType-1.0.0.dmg](https://github.com/Ethanz11-creat/Flowtype/releases/download/v1.0.0-preview/FlowType-1.0.0.dmg)** —— Apple Silicon、macOS 15+；由 `flowtype-local`（commit `9be0f69`）构建，MIT。
+- 这是 **ad-hoc 签名的非公证预览包**，不是正式发行版（没有 Developer ID 签名与 Apple 公证）。首次打开会被 Gatekeeper 拦截：
+  ```bash
+  xattr -dr com.apple.quarantine /Applications/FlowType.app
+  ```
+  也可以右键 → 打开 → 打开。
+- 首次启动需授予麦克风、语音识别、辅助功能权限；本地 Qwen3-ASR 模型可在「设置 → 本地语音识别 / 模型中心」下载（约 300MB；`mlx.metallib` 已打包在 App 内）。
 
 ## 快速开始
 

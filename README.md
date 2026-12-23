@@ -48,11 +48,11 @@ It bridges the gap between the idea in your head and a prompt the AI can act on:
 
 | Action | Result |
 |--------|--------|
-| Double press trigger key | Start voice recording (capsule window appears) |
-| Single press trigger key (while recording) | Stop and output raw spoken text |
-| Double press trigger key (while recording) | Stop and output LLM-polished structured prompt |
+| Double press trigger key (while idle) | Start voice recording (capsule window appears at the screen bottom) |
+| Single press trigger key (while recording) | Stop recording; outputs the LLM-polished structured prompt when the "停止后自动整理" (auto-polish on stop) setting is on, or the raw transcript when it is off |
+| Interaction mode set to Toggle | Single press starts / stops recording |
 
-> Default trigger key is `Command`. Supports `fn`, `control`, `option`, `command`, `f13`, `f14`, `f15`, `capsLock`, and `rightCommand`.
+> Default trigger key is `Command`. Supports `fn`, `control`, `option`, `command`, `f13`, `f14`, `f15`, `capsLock`, and `rightCommand`. `tapToStart` mode: double-press starts, single-press stops; `toggle` mode: single-press starts / stops. Auto-polish on stop lives in Settings → text refinement (on by default).
 
 ## Use cases
 
@@ -226,6 +226,12 @@ Flowtype uses [Qwen3-ASR](https://huggingface.co/aufklarer/Qwen3-ASR-0.6B-MLX-4b
 - [SiliconFlow API key](https://cloud.siliconflow.cn/account/ak) — for LLM text refinement only (ASR is fully local)
 
 ## Install (downloaded build)
+
+[![Release](https://img.shields.io/badge/release-v1.0.0--preview-orange)](https://github.com/Ethanz11-creat/Flowtype/releases/tag/v1.0.0-preview)
+
+Download: **[FlowType-1.0.0.dmg](https://github.com/Ethanz11-creat/Flowtype/releases/download/v1.0.0-preview/FlowType-1.0.0.dmg)** (Apple Silicon, macOS 15+, built from `flowtype-local` commit `9be0f69`).
+This is an **ad-hoc signed, non-notarized preview build** — not a formal signed release.
+The `mlx.metallib` GPU library is already bundled inside the `.app`.
 
 Flowtype is distributed unsigned (no paid Apple Developer certificate), so macOS
 Gatekeeper will block it on first launch. The `mlx.metallib` GPU library is already
