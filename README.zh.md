@@ -255,6 +255,15 @@ open build/Flowtype.app
 | Qwen3-ASR 未加载 / 崩溃 | AppleSpeech 提供最终转写结果 |
 | 实时预览 | AppleSpeech 在录音过程中流式输出 |
 
+## 提示词评测
+
+内置润色提示词的迭代评测在 [`tools/prompt_eval/`](tools/prompt_eval/README.md)：从 Swift 源码抽取真实 prompt，用固定用例 + 确定性检查 + 盲评 rubric，按预注册规则决定候选改写是否晋级。调研与审计记录见 [docs/prompt-eval/2026-12-23-flowtype-prompt-audit.md](docs/prompt-eval/2026-12-23-flowtype-prompt-audit.md)。
+
+```bash
+python3 tools/prompt_eval/run_eval.py --self-test
+python3 -m unittest discover -s tools/prompt_eval/tests
+```
+
 ## 换电脑继续开发
 
 在新 Mac 上克隆本仓库后，以下内容**未包含在 Git 中**，需要手动准备：

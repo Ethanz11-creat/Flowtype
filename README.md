@@ -363,6 +363,15 @@ Run the identity tool with `swift scripts/generate-build-info.swift --repo /path
 
 Generate a new all-Pending manual template with `scripts/verify.sh --write-manual-template /absolute/new/file.json`; this refuses overwrite and performs no validation run. The [M5 acceptance ledger](docs/evidence/2026-11-03-m5-validation.md) defines all41 required leaves, fixed candidate identity and evidence fields. At tested source `4cdfaf4` (1.0.0/build353), the single final release run passed all24 technical phases, full self-test24334/0 and ten independent smoke checks. It exited2/Pending because all41 manual leaves and remote CI remain Pending. Source reviews and [selected raw evidence](docs/evidence/2026-11-03-m5-development/README.md) are archived separately from the tested source; real app/device/model acceptance is still required.
 
+## Prompt evaluation
+
+The built-in polish prompts are evaluated in [`tools/prompt_eval/`](tools/prompt_eval/README.md): prompts are extracted from the Swift sources, run against a fixed case set with deterministic checks plus a blinded rubric, and promoted only by a pre-registered rule. Design notes and audit: [docs/prompt-eval/2026-12-23-flowtype-prompt-audit.md](docs/prompt-eval/2026-12-23-flowtype-prompt-audit.md).
+
+```bash
+python3 tools/prompt_eval/run_eval.py --self-test
+python3 -m unittest discover -s tools/prompt_eval/tests
+```
+
 ## Continuing development on another machine
 
 When cloning this repo on a new Mac, here's what's **not included** and what you need to do:
